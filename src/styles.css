@@ -1,0 +1,242 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Figtree:wght@300;400;500;600;700&display=swap");
+@import "tw-animate-css";
+@import "tailwindcss" source(none);
+
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Dua Saudara Tour & Travel — Sky Blue + Gold Glassmorphism Design System.
+ * All colors in oklch. Use semantic tokens; never hardcode in components.
+ */
+
+@theme inline {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Figtree", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-sky-soft: var(--sky-soft);
+  --color-sky-mid: var(--sky-mid);
+  --color-sky-deep: var(--sky-deep);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --animate-heartbeat: heartbeat 1.6s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-shimmer: shimmer 3s linear infinite;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Sunset Sky palette: dbeafe / 93c5fd / 3b82f6 / fbbf24 */
+  --background: oklch(0.985 0.012 240);
+  --foreground: oklch(0.22 0.06 250);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.06 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.06 250);
+
+  --primary: oklch(0.62 0.18 255); /* sky blue 3b82f6 */
+  --primary-foreground: oklch(0.99 0.005 240);
+
+  --secondary: oklch(0.93 0.04 245); /* dbeafe */
+  --secondary-foreground: oklch(0.28 0.08 255);
+
+  --muted: oklch(0.96 0.02 240);
+  --muted-foreground: oklch(0.5 0.04 250);
+
+  --accent: oklch(0.82 0.09 245); /* 93c5fd */
+  --accent-foreground: oklch(0.22 0.08 255);
+
+  --gold: oklch(0.84 0.15 85); /* fbbf24 */
+  --gold-foreground: oklch(0.25 0.06 60);
+
+  --sky-soft: oklch(0.97 0.03 240);
+  --sky-mid: oklch(0.82 0.09 245);
+  --sky-deep: oklch(0.45 0.15 255);
+
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.98 0.005 240);
+  --border: oklch(0.88 0.04 245);
+  --input: oklch(0.9 0.03 245);
+  --ring: oklch(0.62 0.18 255);
+
+  --chart-1: oklch(0.62 0.18 255);
+  --chart-2: oklch(0.84 0.15 85);
+  --chart-3: oklch(0.82 0.09 245);
+  --chart-4: oklch(0.45 0.15 255);
+  --chart-5: oklch(0.7 0.12 200);
+
+  --sidebar: oklch(0.99 0.005 240);
+  --sidebar-foreground: oklch(0.22 0.06 250);
+  --sidebar-primary: oklch(0.62 0.18 255);
+  --sidebar-primary-foreground: oklch(0.99 0.005 240);
+  --sidebar-accent: oklch(0.93 0.04 245);
+  --sidebar-accent-foreground: oklch(0.22 0.08 255);
+  --sidebar-border: oklch(0.88 0.04 245);
+  --sidebar-ring: oklch(0.62 0.18 255);
+
+  /* Glassmorphism tokens */
+  --glass-bg: color-mix(in oklab, white 55%, transparent);
+  --glass-bg-strong: color-mix(in oklab, white 72%, transparent);
+  --glass-bg-tint: color-mix(in oklab, var(--primary) 12%, white 60%);
+  --glass-border: color-mix(in oklab, white 55%, transparent);
+  --glass-highlight: color-mix(in oklab, white 80%, transparent);
+  --glass-shadow: 0 10px 40px -10px color-mix(in oklab, var(--sky-deep) 30%, transparent);
+  --glass-shadow-lg: 0 25px 60px -15px color-mix(in oklab, var(--sky-deep) 35%, transparent);
+
+  /* Gradients */
+  --gradient-sky: linear-gradient(135deg, oklch(0.95 0.04 245) 0%, oklch(0.85 0.08 240) 50%, oklch(0.78 0.12 250) 100%);
+  --gradient-hero: linear-gradient(135deg, color-mix(in oklab, var(--primary) 25%, transparent), color-mix(in oklab, var(--gold) 15%, transparent));
+  --gradient-gold: linear-gradient(135deg, oklch(0.88 0.13 88), oklch(0.78 0.16 72));
+  --gradient-text: linear-gradient(135deg, var(--sky-deep), var(--primary));
+}
+
+.dark {
+  --background: oklch(0.18 0.04 250);
+  --foreground: oklch(0.97 0.01 240);
+  --card: oklch(0.24 0.05 252);
+  --card-foreground: oklch(0.97 0.01 240);
+  --popover: oklch(0.24 0.05 252);
+  --popover-foreground: oklch(0.97 0.01 240);
+  --primary: oklch(0.72 0.16 250);
+  --primary-foreground: oklch(0.18 0.04 250);
+  --secondary: oklch(0.3 0.06 252);
+  --secondary-foreground: oklch(0.97 0.01 240);
+  --muted: oklch(0.28 0.05 252);
+  --muted-foreground: oklch(0.7 0.04 245);
+  --accent: oklch(0.4 0.1 250);
+  --accent-foreground: oklch(0.97 0.01 240);
+  --gold: oklch(0.84 0.15 85);
+  --gold-foreground: oklch(0.18 0.04 250);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.16 250);
+  --glass-bg: color-mix(in oklab, white 8%, transparent);
+  --glass-bg-strong: color-mix(in oklab, white 14%, transparent);
+  --glass-border: color-mix(in oklab, white 18%, transparent);
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); box-shadow: 0 10px 30px -8px color-mix(in oklab, var(--primary) 45%, transparent); }
+  50% { transform: scale(1.04); box-shadow: 0 18px 40px -8px color-mix(in oklab, var(--primary) 65%, transparent); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: radial-gradient(ellipse at top, oklch(0.93 0.06 240) 0%, oklch(0.97 0.02 240) 50%, oklch(0.99 0.005 240) 100%);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 0 var(--glass-highlight);
+  }
+
+  .glass-strong {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow-lg), inset 0 1px 0 0 var(--glass-highlight);
+  }
+
+  .glass-tint {
+    background: var(--glass-bg-tint);
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    border: 1px solid color-mix(in oklab, white 60%, transparent);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 0 var(--glass-highlight);
+  }
+
+  .text-gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-stroke-sky {
+    -webkit-text-stroke: 1px color-mix(in oklab, var(--primary) 50%, transparent);
+  }
+}
